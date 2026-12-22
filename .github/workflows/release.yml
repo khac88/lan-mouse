@@ -184,6 +184,7 @@ jobs:
         path: target/release/bundle/osx/lan-mouse-macos-arm64.zip
 
   release:
+    if: ${{ false }}
     name: "Release"
     needs: [windows-release-build, linux-release-build, linux-arm64-release-build, macos-release-build, macos-arm64-release-build]
     runs-on: "ubuntu-latest"
