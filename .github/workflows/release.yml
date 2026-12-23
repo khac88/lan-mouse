@@ -18,6 +18,7 @@ env:
 
 jobs:
   linux-release-build:
+    if: ${{ false }}
     runs-on: ubuntu-22.04
     steps:
     - uses: actions/checkout@v6
@@ -45,6 +46,7 @@ jobs:
           target/release/bundle/appimage/lan-mouse_*.AppImage
 
   linux-arm64-release-build:
+    if: ${{ false }}
     runs-on: ubuntu-22.04-arm
     steps:
     - uses: actions/checkout@v6
@@ -124,6 +126,7 @@ jobs:
         path: lan-mouse-windows-x86_64.zip
 
   macos-release-build:
+    if: ${{ false }}
     runs-on: macos-15-intel
     steps:
     - uses: actions/checkout@v6
@@ -184,6 +187,7 @@ jobs:
         path: target/release/bundle/osx/lan-mouse-macos-arm64.zip
 
   release:
+    if: ${{ false }}
     name: "Release"
     needs: [windows-release-build, linux-release-build, linux-arm64-release-build, macos-release-build, macos-arm64-release-build]
     runs-on: "ubuntu-latest"
